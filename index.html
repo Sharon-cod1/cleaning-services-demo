@@ -1,0 +1,1028 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>SparkClean Bahrain | Professional Cleaning Services</title>
+  <meta name="description" content="Professional home cleaning, office cleaning, sofa cleaning, carpet cleaning and deep cleaning services in Bahrain. Call or WhatsApp today." />
+
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --primary: #16a34a;
+      --primary-dark: #0f7a36;
+      --mint: #eafaf1;
+      --dark: #082015;
+      --text: #1b2f24;
+      --muted: #60746a;
+      --white: #ffffff;
+      --blue: #0ea5e9;
+      --shadow: 0 24px 70px rgba(8, 32, 21, 0.14);
+      --radius: 26px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Inter", Arial, sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--mint);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    a {
+      text-decoration: none;
+    }
+
+    .top-bar {
+      background: var(--dark);
+      color: #dff8e9;
+      padding: 10px 7%;
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      font-size: 14px;
+    }
+
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 999;
+      padding: 18px 7%;
+      background: rgba(255,255,255,0.88);
+      backdrop-filter: blur(18px);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 10px 35px rgba(8,32,21,0.08);
+    }
+
+    .logo {
+      font-size: 25px;
+      font-weight: 900;
+      color: var(--primary);
+      letter-spacing: -1px;
+    }
+
+    .logo span {
+      color: var(--dark);
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    nav a {
+      color: var(--dark);
+      font-size: 15px;
+      font-weight: 700;
+      position: relative;
+    }
+
+    nav a::after {
+      content: "";
+      width: 0;
+      height: 2px;
+      background: var(--primary);
+      position: absolute;
+      left: 0;
+      bottom: -7px;
+      transition: 0.3s;
+    }
+
+    nav a:hover::after {
+      width: 100%;
+    }
+
+    .nav-btn {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: white !important;
+      padding: 12px 20px;
+      border-radius: 50px;
+      box-shadow: 0 12px 25px rgba(22,163,74,0.25);
+    }
+
+    .nav-btn::after {
+      display: none;
+    }
+
+    .hero {
+      position: relative;
+      min-height: 92vh;
+      padding: 90px 7%;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      align-items: center;
+      gap: 50px;
+      background:
+        linear-gradient(120deg, rgba(234,250,241,0.96), rgba(255,255,255,0.78)),
+        url("https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=1600&q=80");
+      background-size: cover;
+      background-position: center;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      width: 420px;
+      height: 420px;
+      border-radius: 50%;
+      background: rgba(22,163,74,0.16);
+      top: 70px;
+      right: -130px;
+      filter: blur(10px);
+      animation: floatBlob 7s ease-in-out infinite;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 300px;
+      height: 300px;
+      border-radius: 50%;
+      background: rgba(14,165,233,0.12);
+      bottom: -90px;
+      left: 40%;
+      animation: floatBlob 8s ease-in-out infinite reverse;
+    }
+
+    .hero-content,
+    .hero-panel {
+      position: relative;
+      z-index: 2;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255,255,255,0.82);
+      border: 1px solid rgba(22,163,74,0.15);
+      padding: 10px 16px;
+      border-radius: 50px;
+      color: var(--primary-dark);
+      font-weight: 800;
+      font-size: 14px;
+      margin-bottom: 22px;
+      box-shadow: 0 12px 30px rgba(8,32,21,0.08);
+    }
+
+    .hero h1 {
+      font-size: clamp(42px, 5vw, 72px);
+      line-height: 1.04;
+      color: var(--dark);
+      letter-spacing: -3px;
+      margin-bottom: 22px;
+      animation: slideUp 0.8s ease both;
+    }
+
+    .hero h1 span {
+      color: var(--primary);
+    }
+
+    .hero p {
+      font-size: 19px;
+      color: var(--muted);
+      max-width: 650px;
+      margin-bottom: 32px;
+      animation: slideUp 1s ease both;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      animation: slideUp 1.15s ease both;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 15px 24px;
+      border-radius: 50px;
+      font-weight: 900;
+      transition: 0.3s;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: white;
+      box-shadow: 0 18px 35px rgba(22,163,74,0.28);
+    }
+
+    .btn-whatsapp {
+      background: linear-gradient(135deg, #25d366, #128c7e);
+      color: white;
+      box-shadow: 0 18px 35px rgba(37,211,102,0.25);
+    }
+
+    .btn:hover {
+      transform: translateY(-5px);
+    }
+
+    .trust-row {
+      margin-top: 34px;
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .trust-item {
+      background: rgba(255,255,255,0.78);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,255,255,0.8);
+      padding: 14px 18px;
+      border-radius: 18px;
+      font-weight: 800;
+      color: var(--dark);
+      box-shadow: 0 14px 35px rgba(8,32,21,0.08);
+    }
+
+    .hero-panel {
+      background: rgba(255,255,255,0.8);
+      backdrop-filter: blur(22px);
+      border: 1px solid rgba(255,255,255,0.88);
+      border-radius: 34px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+      animation: fadeScale 0.9s ease both;
+    }
+
+    .hero-panel img {
+      width: 100%;
+      height: 280px;
+      object-fit: cover;
+      border-radius: 25px;
+      margin-bottom: 22px;
+    }
+
+    .hero-panel h3 {
+      font-size: 27px;
+      color: var(--dark);
+      margin-bottom: 15px;
+    }
+
+    .check-list {
+      list-style: none;
+      display: grid;
+      gap: 12px;
+    }
+
+    .check-list li {
+      background: rgba(234,250,241,0.9);
+      padding: 13px 15px;
+      border-radius: 15px;
+      color: var(--dark);
+      font-weight: 700;
+    }
+
+    .check-list li::before {
+      content: "✓";
+      color: var(--primary);
+      font-weight: 900;
+      margin-right: 10px;
+    }
+
+    section {
+      padding: 90px 7%;
+    }
+
+    .section-title {
+      text-align: center;
+      max-width: 780px;
+      margin: 0 auto 55px;
+    }
+
+    .section-title .small-title {
+      color: var(--primary);
+      font-weight: 900;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      font-size: 13px;
+    }
+
+    .section-title h2 {
+      color: var(--dark);
+      font-size: clamp(32px, 4vw, 48px);
+      letter-spacing: -1.5px;
+      margin-bottom: 14px;
+    }
+
+    .section-title p {
+      color: var(--muted);
+      font-size: 17px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 26px;
+    }
+
+    .service-card {
+      background: white;
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: 0 14px 40px rgba(8,32,21,0.08);
+      transition: 0.35s;
+      border: 1px solid rgba(22,163,74,0.08);
+    }
+
+    .service-card:hover {
+      transform: translateY(-10px);
+      box-shadow: var(--shadow);
+    }
+
+    .service-card img {
+      width: 100%;
+      height: 210px;
+      object-fit: cover;
+    }
+
+    .service-card-content {
+      padding: 26px;
+    }
+
+    .service-card h3 {
+      color: var(--dark);
+      font-size: 23px;
+      margin-bottom: 10px;
+    }
+
+    .service-card p {
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    .mini-link {
+      color: var(--primary);
+      font-weight: 900;
+    }
+
+    .why-section {
+      background: white;
+    }
+
+    .why-card {
+      padding: 32px;
+      background: linear-gradient(180deg, #ffffff, #effcf4);
+      border-radius: var(--radius);
+      box-shadow: 0 14px 40px rgba(8,32,21,0.07);
+      border: 1px solid rgba(22,163,74,0.08);
+      transition: 0.3s;
+    }
+
+    .why-card:hover {
+      transform: translateY(-8px);
+    }
+
+    .icon {
+      width: 58px;
+      height: 58px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: white;
+      display: grid;
+      place-items: center;
+      font-size: 25px;
+      margin-bottom: 18px;
+      box-shadow: 0 15px 30px rgba(22,163,74,0.2);
+    }
+
+    .why-card h3 {
+      font-size: 22px;
+      color: var(--dark);
+      margin-bottom: 10px;
+    }
+
+    .why-card p {
+      color: var(--muted);
+    }
+
+    .offer-wrap {
+      background:
+        linear-gradient(135deg, rgba(15,122,54,0.94), rgba(8,32,21,0.96)),
+        url("https://images.unsplash.com/photo-1527515637462-cff94eecc1ac?auto=format&fit=crop&w=1600&q=80");
+      background-size: cover;
+      background-position: center;
+      border-radius: 38px;
+      padding: 70px 40px;
+      color: white;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    .offer-wrap h2 {
+      font-size: clamp(34px, 4vw, 52px);
+      margin-bottom: 12px;
+    }
+
+    .offer-wrap p {
+      color: #dff8e9;
+      font-size: 18px;
+      margin-bottom: 26px;
+    }
+
+    .areas {
+      background: #effcf4;
+    }
+
+    .area-list {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .area-list span {
+      background: white;
+      color: var(--dark);
+      padding: 14px 20px;
+      border-radius: 50px;
+      font-weight: 800;
+      box-shadow: 0 10px 25px rgba(8,32,21,0.07);
+      transition: 0.3s;
+    }
+
+    .area-list span:hover {
+      transform: translateY(-5px);
+      background: var(--primary);
+      color: white;
+    }
+
+    .testimonial-card {
+      background: white;
+      padding: 30px;
+      border-radius: var(--radius);
+      box-shadow: 0 14px 40px rgba(8,32,21,0.08);
+    }
+
+    .stars {
+      color: #f59e0b;
+      font-size: 22px;
+      margin-bottom: 14px;
+    }
+
+    .testimonial-card p {
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    .testimonial-card h4 {
+      color: var(--dark);
+    }
+
+    .faq-card {
+      background: white;
+      padding: 26px;
+      border-radius: 22px;
+      box-shadow: 0 12px 35px rgba(8,32,21,0.07);
+    }
+
+    .faq-card h3 {
+      color: var(--dark);
+      margin-bottom: 10px;
+      font-size: 19px;
+    }
+
+    .faq-card p {
+      color: var(--muted);
+    }
+
+    .contact {
+      background: var(--dark);
+      color: white;
+    }
+
+    .contact-box {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 35px;
+      align-items: stretch;
+    }
+
+    .contact-info {
+      background:
+        linear-gradient(135deg, rgba(22,163,74,0.24), rgba(255,255,255,0.05));
+      border: 1px solid rgba(255,255,255,0.12);
+      padding: 38px;
+      border-radius: 30px;
+    }
+
+    .contact-info h2 {
+      font-size: 40px;
+      margin-bottom: 18px;
+    }
+
+    .contact-info p {
+      color: #dff8e9;
+      margin-bottom: 14px;
+    }
+
+    .contact-actions {
+      display: flex;
+      gap: 14px;
+      margin-top: 25px;
+      flex-wrap: wrap;
+    }
+
+    form {
+      background: white;
+      padding: 34px;
+      border-radius: 30px;
+      box-shadow: var(--shadow);
+    }
+
+    input,
+    textarea,
+    select {
+      width: 100%;
+      padding: 15px 16px;
+      margin-bottom: 16px;
+      border: 1px solid #d8eadf;
+      border-radius: 14px;
+      font-size: 15px;
+      outline: none;
+      color: var(--dark);
+    }
+
+    input:focus,
+    textarea:focus,
+    select:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px rgba(22,163,74,0.08);
+    }
+
+    button {
+      width: 100%;
+      padding: 16px;
+      border: none;
+      border-radius: 50px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: white;
+      font-weight: 900;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      transform: translateY(-4px);
+    }
+
+    footer {
+      background: #03120b;
+      color: #dff8e9;
+      text-align: center;
+      padding: 28px 7%;
+    }
+
+    .floating-actions {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 999;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .float-btn {
+      color: white;
+      padding: 14px 18px;
+      border-radius: 50px;
+      font-weight: 900;
+      box-shadow: 0 14px 30px rgba(0,0,0,0.22);
+      transition: 0.3s;
+    }
+
+    .float-btn:hover {
+      transform: translateY(-4px);
+    }
+
+    .float-call {
+      background: var(--primary);
+    }
+
+    .float-whatsapp {
+      background: #25d366;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: 0.8s ease;
+    }
+
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @keyframes slideUp {
+      from {
+        opacity: 0;
+        transform: translateY(35px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeScale {
+      from {
+        opacity: 0;
+        transform: scale(0.94);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    @keyframes floatBlob {
+      0%, 100% {
+        transform: translateY(0) translateX(0);
+      }
+      50% {
+        transform: translateY(-28px) translateX(20px);
+      }
+    }
+
+    @media (max-width: 980px) {
+      .top-bar {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      nav {
+        display: none;
+      }
+
+      .hero,
+      .contact-box {
+        grid-template-columns: 1fr;
+      }
+
+      .grid-3 {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding-top: 65px;
+      }
+
+      .hero h1 {
+        letter-spacing: -1.5px;
+      }
+
+      .hero-panel img {
+        height: 230px;
+      }
+
+      .floating-actions {
+        left: 12px;
+        right: 12px;
+        bottom: 12px;
+        flex-direction: row;
+      }
+
+      .float-btn {
+        flex: 1;
+        text-align: center;
+        padding: 13px 10px;
+        font-size: 14px;
+      }
+
+      footer {
+        padding-bottom: 85px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="top-bar">
+    <span>📍 Home & Office Cleaning Across Bahrain</span>
+    <span>📞 +973 3333 0000 | ✉️ info@sparkcleanbh.com</span>
+  </div>
+
+  <header class="navbar">
+    <div class="logo">SparkClean <span>Bahrain</span></div>
+
+    <nav>
+      <a href="#services">Services</a>
+      <a href="#why">Why Us</a>
+      <a href="#areas">Areas</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#contact" class="nav-btn">Book Cleaning</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-content">
+      <div class="badge">✨ Professional Cleaning Service</div>
+
+      <h1>Reliable <span>Cleaning Services in Bahrain</span></h1>
+
+      <p>
+        Professional home cleaning, office cleaning, sofa cleaning, carpet cleaning and deep cleaning services with trained staff and flexible booking.
+      </p>
+
+      <div class="hero-buttons">
+        <a href="tel:+97333330000" class="btn btn-primary">📞 Call Now</a>
+        <a href="https://wa.me/97333330000" class="btn btn-whatsapp">💬 WhatsApp Booking</a>
+      </div>
+
+      <div class="trust-row">
+        <div class="trust-item">⭐ 4.9 Rated Service</div>
+        <div class="trust-item">🧹 Trained Cleaners</div>
+        <div class="trust-item">🏠 Home & Office</div>
+      </div>
+    </div>
+
+    <div class="hero-panel">
+      <img src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=900&q=80" alt="Cleaning service in Bahrain">
+      <h3>Book Cleaning Today</h3>
+      <ul class="check-list">
+        <li>Home & Apartment Cleaning</li>
+        <li>Office & Commercial Cleaning</li>
+        <li>Sofa, Carpet & Deep Cleaning</li>
+        <li>Packages Starting from 10 BHD</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="section-title reveal">
+      <div class="small-title">Our Services</div>
+      <h2>Complete Cleaning Solutions</h2>
+      <p>Affordable and professional cleaning services for homes, villas, apartments, offices and shops in Bahrain.</p>
+    </div>
+
+    <div class="grid-3">
+      <div class="service-card reveal">
+        <img src="https://images.unsplash.com/photo-1527515637462-cff94eecc1ac?auto=format&fit=crop&w=900&q=80" alt="Home cleaning">
+        <div class="service-card-content">
+          <h3>Home Cleaning</h3>
+          <p>Regular home and apartment cleaning to keep your space fresh, neat and comfortable.</p>
+          <a href="#contact" class="mini-link">Book Home Cleaning →</a>
+        </div>
+      </div>
+
+      <div class="service-card reveal">
+        <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=900&q=80" alt="Office cleaning">
+        <div class="service-card-content">
+          <h3>Office Cleaning</h3>
+          <p>Professional office cleaning for workspaces, shops, showrooms and commercial areas.</p>
+          <a href="#contact" class="mini-link">Book Office Cleaning →</a>
+        </div>
+      </div>
+
+      <div class="service-card reveal">
+        <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=900&q=80" alt="Deep cleaning">
+        <div class="service-card-content">
+          <h3>Deep Cleaning</h3>
+          <p>Detailed cleaning for kitchens, bathrooms, floors, corners and hard-to-reach areas.</p>
+          <a href="#contact" class="mini-link">Book Deep Cleaning →</a>
+        </div>
+      </div>
+
+      <div class="service-card reveal">
+        <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=900&q=80" alt="Sofa cleaning">
+        <div class="service-card-content">
+          <h3>Sofa Cleaning</h3>
+          <p>Clean and refresh sofas, chairs and upholstery using safe cleaning methods.</p>
+          <a href="#contact" class="mini-link">Clean Sofa →</a>
+        </div>
+      </div>
+
+      <div class="service-card reveal">
+        <img src="https://images.unsplash.com/photo-1519710164239-da123dc03ef4?auto=format&fit=crop&w=900&q=80" alt="Carpet cleaning">
+        <div class="service-card-content">
+          <h3>Carpet Cleaning</h3>
+          <p>Professional carpet cleaning to remove dust, stains and unwanted smell.</p>
+          <a href="#contact" class="mini-link">Clean Carpet →</a>
+        </div>
+      </div>
+
+      <div class="service-card reveal">
+        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=80" alt="Move in move out cleaning">
+        <div class="service-card-content">
+          <h3>Move-In / Move-Out</h3>
+          <p>Complete cleaning before moving into a new home or after moving out.</p>
+          <a href="#contact" class="mini-link">Book Move Cleaning →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="why" class="why-section">
+    <div class="section-title reveal">
+      <div class="small-title">Why Choose Us</div>
+      <h2>Clean, Safe & Professional</h2>
+      <p>We focus on quality cleaning, friendly service and flexible timing for every customer.</p>
+    </div>
+
+    <div class="grid-3">
+      <div class="why-card reveal">
+        <div class="icon">🧹</div>
+        <h3>Trained Cleaners</h3>
+        <p>Our team is trained to clean homes, offices and commercial spaces professionally.</p>
+      </div>
+
+      <div class="why-card reveal">
+        <div class="icon">🕒</div>
+        <h3>Flexible Timing</h3>
+        <p>Book cleaning based on your preferred date and time.</p>
+      </div>
+
+      <div class="why-card reveal">
+        <div class="icon">💰</div>
+        <h3>Affordable Packages</h3>
+        <p>Budget-friendly cleaning plans starting from 10 BHD.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="offer-wrap reveal">
+      <h2>Cleaning Packages Starting from 10 BHD</h2>
+      <p>Book home cleaning, office cleaning, deep cleaning, sofa cleaning or carpet cleaning today.</p>
+      <a href="https://wa.me/97333330000" class="btn btn-whatsapp">💬 Book on WhatsApp</a>
+    </div>
+  </section>
+
+  <section id="areas" class="areas">
+    <div class="section-title reveal">
+      <div class="small-title">Service Areas</div>
+      <h2>Cleaning Services Across Bahrain</h2>
+      <p>We serve homes, offices and shops across major areas in Bahrain.</p>
+    </div>
+
+    <div class="area-list reveal">
+      <span>Manama</span>
+      <span>Riffa</span>
+      <span>Muharraq</span>
+      <span>Juffair</span>
+      <span>Seef</span>
+      <span>Isa Town</span>
+      <span>Saar</span>
+      <span>Budaiya</span>
+      <span>Tubli</span>
+      <span>Salmabad</span>
+    </div>
+  </section>
+
+  <section id="reviews">
+    <div class="section-title reveal">
+      <div class="small-title">Customer Reviews</div>
+      <h2>What Customers Say</h2>
+      <p>Reliable cleaning service trusted by homes and offices.</p>
+    </div>
+
+    <div class="grid-3">
+      <div class="testimonial-card reveal">
+        <div class="stars">★★★★★</div>
+        <p>Very professional team. They cleaned our apartment neatly and came on time.</p>
+        <h4>— Fatima, Manama</h4>
+      </div>
+
+      <div class="testimonial-card reveal">
+        <div class="stars">★★★★★</div>
+        <p>Good deep cleaning service. Kitchen and bathroom cleaning was excellent.</p>
+        <h4>— Ahmed, Riffa</h4>
+      </div>
+
+      <div class="testimonial-card reveal">
+        <div class="stars">★★★★★</div>
+        <p>We booked office cleaning and the service was smooth and affordable.</p>
+        <h4>— Office Client, Seef</h4>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-title reveal">
+      <div class="small-title">FAQ</div>
+      <h2>Frequently Asked Questions</h2>
+      <p>Common questions before booking cleaning service.</p>
+    </div>
+
+    <div class="grid-3">
+      <div class="faq-card reveal">
+        <h3>Do you provide same-day cleaning?</h3>
+        <p>Yes, same-day cleaning is available depending on staff availability.</p>
+      </div>
+
+      <div class="faq-card reveal">
+        <h3>What is the starting price?</h3>
+        <p>Basic cleaning packages start from 10 BHD. Final price depends on service type and area size.</p>
+      </div>
+
+      <div class="faq-card reveal">
+        <h3>Do you bring cleaning materials?</h3>
+        <p>Yes, cleaning materials can be provided if required.</p>
+      </div>
+
+      <div class="faq-card reveal">
+        <h3>Do you clean offices?</h3>
+        <p>Yes, we provide office, shop and commercial cleaning services.</p>
+      </div>
+
+      <div class="faq-card reveal">
+        <h3>Do you provide deep cleaning?</h3>
+        <p>Yes, we provide complete deep cleaning for homes, kitchens, bathrooms and more.</p>
+      </div>
+
+      <div class="faq-card reveal">
+        <h3>How can I book?</h3>
+        <p>You can call directly or send us a WhatsApp message for quick booking.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="contact-box">
+      <div class="contact-info reveal">
+        <h2>Book Cleaning Today</h2>
+        <p>Need home, office or deep cleaning service? Contact us now for fast booking.</p>
+        <p><strong>Phone:</strong> +973 3333 0000</p>
+        <p><strong>WhatsApp:</strong> +973 3333 0000</p>
+        <p><strong>Email:</strong> info@sparkcleanbh.com</p>
+        <p><strong>Location:</strong> Manama, Bahrain</p>
+
+        <div class="contact-actions">
+          <a href="tel:+97333330000" class="btn btn-primary">📞 Call Now</a>
+          <a href="https://wa.me/97333330000" class="btn btn-whatsapp">💬 WhatsApp</a>
+        </div>
+      </div>
+
+      <form class="reveal">
+        <input type="text" placeholder="Your Name" required>
+        <input type="tel" placeholder="Phone Number" required>
+        <select required>
+          <option value="">Select Service</option>
+          <option>Home Cleaning</option>
+          <option>Office Cleaning</option>
+          <option>Deep Cleaning</option>
+          <option>Sofa Cleaning</option>
+          <option>Carpet Cleaning</option>
+          <option>Move-In / Move-Out Cleaning</option>
+        </select>
+        <textarea rows="5" placeholder="Tell us your cleaning requirement"></textarea>
+        <button type="submit">Send Enquiry</button>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2026 SparkClean Bahrain. Professional Cleaning Services in Bahrain.</p>
+  </footer>
+
+  <div class="floating-actions">
+    <a href="tel:+97333330000" class="float-btn float-call">📞 Call</a>
+    <a href="https://wa.me/97333330000" class="float-btn float-whatsapp">WhatsApp</a>
+  </div>
+
+  <script>
+    const reveals = document.querySelectorAll(".reveal");
+
+    function revealOnScroll() {
+      reveals.forEach((item) => {
+        const windowHeight = window.innerHeight;
+        const elementTop = item.getBoundingClientRect().top;
+        const revealPoint = 120;
+
+        if (elementTop < windowHeight - revealPoint) {
+          item.classList.add("active");
+        }
+      });
+    }
+
+    window.addEventListener("scroll", revealOnScroll);
+    revealOnScroll();
+  </script>
+
+</body>
+</html>
